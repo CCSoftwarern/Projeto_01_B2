@@ -1,0 +1,398 @@
+object frmMain: TfrmMain
+  Left = 0
+  Top = 0
+  Caption = 'X-Filmes'
+  ClientHeight = 696
+  ClientWidth = 1038
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  FormStyle = fsMDIForm
+  Position = poScreenCenter
+  PixelsPerInch = 96
+  TextHeight = 21
+  object PageControl1: TPageControl
+    Left = 0
+    Top = 0
+    Width = 361
+    Height = 696
+    ActivePage = TabSheet1
+    Align = alLeft
+    TabOrder = 0
+    object TabSheet1: TTabSheet
+      Caption = 'Pesquisar Filme'
+      object Panel1: TPanel
+        Left = 0
+        Top = 0
+        Width = 353
+        Height = 121
+        Align = alTop
+        BevelOuter = bvNone
+        Caption = 'Panel1'
+        ShowCaption = False
+        TabOrder = 0
+        object Label1: TLabel
+          Left = 9
+          Top = 17
+          Width = 30
+          Height = 17
+          Caption = 'Filme'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          ParentFont = False
+        end
+        object lblQuantidadeRetornada: TLabel
+          Left = 286
+          Top = 94
+          Width = 51
+          Height = 15
+          Alignment = taRightJustify
+          Caption = 'Retorno:0'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          ParentFont = False
+        end
+        object SearchBox: TSearchBox
+          Left = 8
+          Top = 40
+          Width = 329
+          Height = 29
+          MaxLength = 150
+          TabOrder = 0
+          TextHint = 'Digite o nome do filme'
+          OnKeyPress = SearchBoxKeyPress
+        end
+        object check2000: TCheckBox
+          Left = 9
+          Top = 75
+          Width = 136
+          Height = 17
+          Caption = 'Antes do anos 2000'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          ParentFont = False
+          TabOrder = 1
+        end
+      end
+      object DBGrid1: TDBGrid
+        Left = 0
+        Top = 121
+        Width = 353
+        Height = 539
+        Align = alClient
+        DataSource = DataSourceFilmes
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -20
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        Options = [dgTitles, dgColumnResize, dgTabs, dgConfirmDelete, dgCancelOnExit, dgTitleClick, dgTitleHotTrack]
+        ParentFont = False
+        TabOrder = 1
+        TitleFont.Charset = DEFAULT_CHARSET
+        TitleFont.Color = clWindowText
+        TitleFont.Height = -16
+        TitleFont.Name = 'Segoe UI'
+        TitleFont.Style = []
+        Columns = <
+          item
+            Expanded = False
+            FieldName = 'titulo'
+            Title.Caption = 'T'#237'tulo'
+            Width = 304
+            Visible = True
+          end>
+      end
+    end
+  end
+  object Panel2: TPanel
+    Left = 361
+    Top = 0
+    Width = 677
+    Height = 696
+    Align = alClient
+    BevelOuter = bvNone
+    Caption = 'Panel2'
+    ShowCaption = False
+    TabOrder = 1
+    object Label2: TLabel
+      Left = 27
+      Top = 55
+      Width = 13
+      Height = 21
+      Caption = 'id'
+      FocusControl = cxDBSpinEdit1
+    end
+    object Label3: TLabel
+      Left = 154
+      Top = 55
+      Width = 39
+      Height = 21
+      Caption = 'T'#237'tulo'
+      FocusControl = cxDBTextEdit1
+    end
+    object Label4: TLabel
+      Left = 27
+      Top = 120
+      Width = 51
+      Height = 21
+      Caption = 'G'#234'nero'
+    end
+    object Label5: TLabel
+      Left = 214
+      Top = 120
+      Width = 49
+      Height = 21
+      Caption = 'Diretor'
+      FocusControl = cxDBTextEdit2
+    end
+    object Label6: TLabel
+      Left = 27
+      Top = 192
+      Width = 28
+      Height = 21
+      Caption = 'Ano'
+      FocusControl = cxDBSpinEdit3
+    end
+    object Label7: TLabel
+      Left = 379
+      Top = 192
+      Width = 58
+      Height = 21
+      Caption = 'Dura'#231#227'o'
+      FocusControl = cxDBSpinEdit4
+    end
+    object Label8: TLabel
+      Left = 528
+      Top = 192
+      Width = 106
+      Height = 21
+      Caption = 'Class Indicativa'
+      FocusControl = cxDBTextEdit3
+    end
+    object Label9: TLabel
+      Left = 34
+      Top = 252
+      Width = 68
+      Height = 21
+      Caption = 'id_idioma'
+    end
+    object Label10: TLabel
+      Left = 27
+      Top = 337
+      Width = 53
+      Height = 21
+      Caption = 'sinopse'
+      FocusControl = cxDBMemo1
+    end
+    object Label11: TLabel
+      Left = 235
+      Top = 251
+      Width = 119
+      Height = 21
+      Caption = 'Data de cadastro:'
+      FocusControl = cxDBDateEdit1
+    end
+    object Label12: TLabel
+      Left = 331
+      Top = 337
+      Width = 48
+      Height = 21
+      Caption = 'Atores:'
+      FocusControl = cxDBMemo1
+    end
+    object DBText1: TDBText
+      Left = 155
+      Top = 220
+      Width = 65
+      Height = 17
+      DataField = 'difAnos'
+      DataSource = DataSourceFilmes
+    end
+    object Label13: TLabel
+      Left = 181
+      Top = 219
+      Width = 36
+      Height = 21
+      Caption = 'anos.'
+    end
+    object JvGradientHeaderPanel1: TJvGradientHeaderPanel
+      Left = 0
+      Top = 0
+      Width = 677
+      Height = 30
+      GradientStyle = grHorizontal
+      LabelCaption = 'Detalhes do filme'
+      LabelFont.Charset = DEFAULT_CHARSET
+      LabelFont.Color = clWhite
+      LabelFont.Height = -12
+      LabelFont.Name = 'Segoe UI'
+      LabelFont.Style = []
+      LabelAlignment = taLeftJustify
+      Align = alTop
+      TabOrder = 0
+    end
+    object cxDBSpinEdit1: TcxDBSpinEdit
+      Left = 27
+      Top = 79
+      DataBinding.DataField = 'id'
+      DataBinding.DataSource = DataSourceFilmes
+      Enabled = False
+      TabOrder = 1
+      Width = 121
+    end
+    object cxDBTextEdit1: TcxDBTextEdit
+      Left = 154
+      Top = 79
+      DataBinding.DataField = 'titulo'
+      DataBinding.DataSource = DataSourceFilmes
+      TabOrder = 2
+      Width = 487
+    end
+    object cxDBTextEdit2: TcxDBTextEdit
+      Left = 214
+      Top = 144
+      DataBinding.DataField = 'diretor'
+      DataBinding.DataSource = DataSourceFilmes
+      TabOrder = 3
+      Width = 427
+    end
+    object cxDBSpinEdit3: TcxDBSpinEdit
+      Left = 27
+      Top = 216
+      DataBinding.DataField = 'ano_lancamento'
+      DataBinding.DataSource = DataSourceFilmes
+      TabOrder = 4
+      Width = 121
+    end
+    object cxDBSpinEdit4: TcxDBSpinEdit
+      Left = 379
+      Top = 216
+      DataBinding.DataField = 'duracao_minutos'
+      DataBinding.DataSource = DataSourceFilmes
+      TabOrder = 5
+      Width = 121
+    end
+    object cxDBTextEdit3: TcxDBTextEdit
+      Left = 518
+      Top = 216
+      DataBinding.DataField = 'classificacao_indicativa'
+      DataBinding.DataSource = DataSourceFilmes
+      TabOrder = 6
+      Width = 121
+    end
+    object cxDBMemo1: TcxDBMemo
+      Left = 27
+      Top = 361
+      DataBinding.DataField = 'sinopse'
+      DataBinding.DataSource = DataSourceFilmes
+      Style.Color = clInfoBk
+      TabOrder = 7
+      Height = 208
+      Width = 286
+    end
+    object cxDBDateEdit1: TcxDBDateEdit
+      Left = 235
+      Top = 276
+      DataBinding.DataField = 'data_cadastro'
+      DataBinding.DataSource = DataSourceFilmes
+      Enabled = False
+      TabOrder = 8
+      Width = 246
+    end
+    object DBLookupComboBox1: TDBLookupComboBox
+      Left = 27
+      Top = 144
+      Width = 181
+      Height = 29
+      DataField = 'id_genero'
+      DataSource = DataSourceFilmes
+      KeyField = 'id'
+      ListField = 'genero'
+      ListSource = DataSourceGeneros
+      TabOrder = 9
+    end
+    object DBLookupComboBox2: TDBLookupComboBox
+      Left = 28
+      Top = 276
+      Width = 201
+      Height = 29
+      DataField = 'id_idioma'
+      DataSource = DataSourceFilmes
+      KeyField = 'id'
+      ListField = 'idioma'
+      ListSource = DataSourceIdiomas
+      TabOrder = 10
+    end
+    object DBNavigator1: TDBNavigator
+      AlignWithMargins = True
+      Left = 3
+      Top = 632
+      Width = 671
+      Height = 61
+      DataSource = DataSourceFilmes
+      Align = alBottom
+      TabOrder = 11
+    end
+    object DBGrid2: TDBGrid
+      Left = 328
+      Top = 361
+      Width = 320
+      Height = 176
+      DataSource = DataSourceAtores
+      TabOrder = 12
+      TitleFont.Charset = DEFAULT_CHARSET
+      TitleFont.Color = clWindowText
+      TitleFont.Height = -16
+      TitleFont.Name = 'Segoe UI'
+      TitleFont.Style = []
+      Columns = <
+        item
+          Expanded = False
+          FieldName = 'nome'
+          Width = 260
+          Visible = True
+        end>
+    end
+    object DBNavigator2: TDBNavigator
+      Left = 328
+      Top = 543
+      Width = 320
+      Height = 25
+      DataSource = DataSourceAtores
+      TabOrder = 13
+    end
+  end
+  object DataSourceFilmes: TDataSource
+    DataSet = dmBase.QFilmes
+    Left = 168
+    Top = 320
+  end
+  object DataSourceAtores: TDataSource
+    DataSet = dmBase.QAtores
+    Left = 304
+    Top = 392
+  end
+  object DataSourceGeneros: TDataSource
+    DataSet = dmBase.QGeneros
+    Left = 172
+    Top = 440
+  end
+  object DataSourceIdiomas: TDataSource
+    DataSet = dmBase.QIdiomas
+    Left = 260
+    Top = 496
+  end
+end

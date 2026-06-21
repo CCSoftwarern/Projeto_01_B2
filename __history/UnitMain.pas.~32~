@@ -1,0 +1,110 @@
+unit UnitMain;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ComCtrls, Data.DB, Vcl.Grids,
+  Vcl.DBGrids, Vcl.ExtCtrls, Vcl.StdCtrls, Vcl.WinXCtrls, Vcl.Buttons,
+  Vcl.DBCtrls, JvExControls, JvGradientHeaderPanel, cxGraphics, cxControls,
+  cxLookAndFeels, cxLookAndFeelPainters, cxContainer, cxEdit, cxDropDownEdit,
+  cxCalendar, cxDBEdit, cxMemo, cxTextEdit, cxMaskEdit, cxSpinEdit;
+
+type
+  TfrmMain = class(TForm)
+    PageControl1: TPageControl;
+    TabSheet1: TTabSheet;
+    Panel1: TPanel;
+    DBGrid1: TDBGrid;
+    SearchBox: TSearchBox;
+    Label1: TLabel;
+    DataSourceFilmes: TDataSource;
+    check2000: TCheckBox;
+    DataSourceAtores: TDataSource;
+    Panel2: TPanel;
+    JvGradientHeaderPanel1: TJvGradientHeaderPanel;
+    Label2: TLabel;
+    cxDBSpinEdit1: TcxDBSpinEdit;
+    Label3: TLabel;
+    cxDBTextEdit1: TcxDBTextEdit;
+    Label4: TLabel;
+    Label5: TLabel;
+    cxDBTextEdit2: TcxDBTextEdit;
+    Label6: TLabel;
+    cxDBSpinEdit3: TcxDBSpinEdit;
+    Label7: TLabel;
+    cxDBSpinEdit4: TcxDBSpinEdit;
+    Label8: TLabel;
+    cxDBTextEdit3: TcxDBTextEdit;
+    Label9: TLabel;
+    Label10: TLabel;
+    cxDBMemo1: TcxDBMemo;
+    Label11: TLabel;
+    cxDBDateEdit1: TcxDBDateEdit;
+    DataSourceGeneros: TDataSource;
+    DBLookupComboBox1: TDBLookupComboBox;
+    DBLookupComboBox2: TDBLookupComboBox;
+    DBNavigator1: TDBNavigator;
+    DataSourceIdiomas: TDataSource;
+    DBGrid2: TDBGrid;
+    Label12: TLabel;
+    DBNavigator2: TDBNavigator;
+    lblQuantidadeRetornada: TLabel;
+    DBText1: TDBText;
+    Label13: TLabel;
+    procedure SearchBoxKeyPress(Sender: TObject; var Key: Char);
+  private
+    { Private declarations }
+    procedure Pesquisar(texto:string);
+  public
+    { Public declarations }
+  end;
+
+var
+  frmMain: TfrmMain;
+
+implementation
+
+{$R *.dfm}
+
+uses UnitDmBase;
+
+procedure TfrmMain.Pesquisar(texto: string);
+begin
+try
+  dmBase.QAtores.Close;
+  dmbase.qFilmes.Close;
+  dmbase.qFilmes.ParamByName('titulo').AsString := '%' + texto + '%';
+  // MACRO
+  if check2000.Checked then
+    dmbase.qFilmes.MacroByName('FILTRO').AsRaw := 'AND ano_lancamento < 2000'
+  else
+    dmbase.qFilmes.MacroByName('FILTRO').AsRaw := '';
+ dmbase.qFilmes.Open;
+ dmBase.QAtores.Open;
+ lblQuantidadeRetornada.Caption:= dmbase.QFilmes.FieldByName('campoAgregado').AsString;
+finally
+  if dmBase.qFilmes.IsEmpty then
+  Application.MessageBox('Nenhum registro encontrato','Informação',MB_ICONINFORMATION);
+
+end;
+
+end;
+
+
+procedure TfrmMain.SearchBoxKeyPress(Sender: TObject; var Key: Char);
+begin
+ if Key = #13 then
+  begin
+    if Trim(SearchBox.Text) = '' then
+    begin
+      ShowMessage('Informe um texto para pesquisa.');
+      SearchBox.SetFocus;
+      Exit;
+    end;
+    Pesquisar(Trim(SearchBox.Text));
+    Key := #0;
+  end;
+end;
+
+end.
